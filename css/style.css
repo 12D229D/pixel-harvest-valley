@@ -1,0 +1,715 @@
+/* style.css — Pixel Harvest Valley */
+/* Estética acogedora HSL: naturaleza, madera y oro cosecha */
+:root {
+  --hue-farm: 105;      /* Verde naturaleza */
+  --hue-wood: 32;       /* Tono madera rústica */
+  --hue-gold: 46;       /* Trigo y oro */
+  --hue-water: 205;     /* Azul agua fresca */
+  --hue-night: 235;     /* Azul crepúsculo/noche */
+
+  /* Paleta primaria y semántica */
+  --farm-green-dark: hsl(var(--hue-farm), 45%, 22%);
+  --farm-green-base: hsl(var(--hue-farm), 50%, 36%);
+  --farm-green-light: hsl(var(--hue-farm), 65%, 55%);
+  --farm-green-bright: hsl(var(--hue-farm), 75%, 68%);
+
+  --wood-dark: hsl(var(--hue-wood), 50%, 18%);
+  --wood-base: hsl(var(--hue-wood), 48%, 32%);
+  --wood-light: hsl(var(--hue-wood), 45%, 48%);
+  --wood-border: hsl(var(--hue-wood), 60%, 15%);
+
+  --gold-accent: hsl(var(--hue-gold), 90%, 52%);
+  --gold-glow: hsl(var(--hue-gold), 95%, 65%);
+
+  --water-blue: hsl(var(--hue-water), 70%, 45%);
+  --stamina-bar: hsl(42, 95%, 52%);
+  --health-bar: hsl(5, 80%, 55%);
+
+  /* Superficies y UI */
+  --bg-deep: hsl(var(--hue-farm), 30%, 12%);
+  --ui-panel-bg: hsla(var(--hue-wood), 45%, 20%, 0.94);
+  --ui-border: hsl(var(--hue-wood), 40%, 38%);
+  --ui-border-inner: hsl(var(--hue-gold), 50%, 40%);
+  --slot-bg: hsla(var(--hue-wood), 55%, 12%, 0.85);
+  --slot-border: hsl(var(--hue-wood), 40%, 30%);
+  --slot-active: hsl(var(--hue-gold), 90%, 55%);
+
+  --text-main: hsl(45, 60%, 94%);
+  --text-muted: hsl(40, 30%, 75%);
+  --text-gold: hsl(var(--hue-gold), 90%, 60%);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 50% 20%, hsla(var(--hue-farm), 40%, 25%, 0.4), transparent 70%),
+    linear-gradient(to bottom, #111a12 0%, #0d140e 100%);
+}
+
+/* Header & Título */
+.game-header {
+  width: 100%;
+  max-width: 1080px;
+  padding: 12px 20px 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.game-title-group h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--gold-glow);
+  text-shadow: 2px 2px 0px #241408, 0 0 16px rgba(230, 180, 50, 0.4);
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.game-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* Panel superior: reloj, estación, clima y oro */
+.top-hud {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--ui-panel-bg);
+  border: 2px solid var(--ui-border);
+  border-radius: var(--radius-md);
+  padding: 6px 14px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(4px);
+}
+
+.hud-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.hud-pill .icon {
+  font-size: 1.1rem;
+}
+
+.time-pill {
+  color: #ffeedd;
+  font-family: 'Silkscreen', 'VT323', monospace;
+  font-size: 1.1rem;
+  min-width: 70px;
+}
+
+.gold-pill {
+  color: var(--gold-accent);
+  font-weight: 700;
+}
+
+.audio-btn, .help-btn, .shop-btn, .sleep-btn {
+  background: hsl(var(--hue-wood), 40%, 28%);
+  border: 1px solid var(--ui-border-inner);
+  color: var(--text-main);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.audio-btn:hover, .help-btn:hover, .shop-btn:hover, .sleep-btn:hover {
+  background: hsl(var(--hue-wood), 45%, 36%);
+  border-color: var(--gold-accent);
+  transform: translateY(-1px);
+}
+
+/* Área de Juego Principal */
+.game-viewport {
+  position: relative;
+  width: 960px;
+  height: 608px; /* 30 tiles ancho x 19 tiles alto a 32px */
+  max-width: 95vw;
+  background: #090e0a;
+  border: 4px solid var(--wood-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Overlay de Iluminación Ambiental (Día / Atardecer / Noche) */
+.ambient-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  transition: background-color 1s ease;
+}
+
+/* Indicadores Flotantes en Lienzo (Stamina, Salud, Diálogo) */
+.canvas-hud-left {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.bar-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: hsla(0, 0%, 0%, 0.65);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(2px);
+  min-width: 180px;
+}
+
+.bar-icon {
+  font-size: 0.95rem;
+}
+
+.bar-track {
+  flex: 1;
+  height: 10px;
+  background: rgba(20, 20, 20, 0.85);
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.7);
+}
+
+.bar-fill {
+  height: 100%;
+  width: 100%;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.stamina-fill {
+  background: linear-gradient(90deg, hsl(35, 95%, 45%), hsl(48, 95%, 55%));
+}
+
+.health-fill {
+  background: linear-gradient(90deg, hsl(350, 80%, 45%), hsl(5, 85%, 58%));
+}
+
+.bar-value {
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.75rem;
+  color: #fff;
+  min-width: 45px;
+  text-align: right;
+}
+
+/* Mensajes / Notificaciones en pantalla */
+.game-toast {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-30px);
+  background: var(--ui-panel-bg);
+  border: 2px solid var(--gold-accent);
+  padding: 8px 20px;
+  border-radius: var(--radius-md);
+  color: var(--text-gold);
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  z-index: 10;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.game-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Hotbar inferior */
+.hotbar-container {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.hotbar {
+  display: flex;
+  gap: 6px;
+  background: var(--ui-panel-bg);
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  border: 3px solid var(--wood-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.hotbar-slot {
+  width: 52px;
+  height: 52px;
+  background: var(--slot-bg);
+  border: 2px solid var(--slot-border);
+  border-radius: var(--radius-sm);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  box-shadow: var(--shadow-inset);
+}
+
+.hotbar-slot:hover {
+  border-color: var(--ui-border-inner);
+  background: hsla(var(--hue-wood), 50%, 18%, 0.9);
+}
+
+.hotbar-slot.active {
+  border-color: var(--slot-active);
+  box-shadow: 0 0 8px var(--gold-accent), var(--shadow-inset);
+  transform: translateY(-2px);
+  background: hsla(var(--hue-wood), 60%, 22%, 0.95);
+}
+
+.slot-number {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 0.65rem;
+  font-family: 'Silkscreen', monospace;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.slot-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.slot-count {
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  font-size: 0.75rem;
+  font-family: 'Silkscreen', monospace;
+  color: var(--gold-glow);
+  font-weight: 700;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.hotbar-tooltip {
+  font-size: 0.85rem;
+  color: var(--text-gold);
+  min-height: 1.2rem;
+  font-weight: 600;
+}
+
+/* Modales y Paneles Flotantes (Inventario, Tienda, Pesca, Ayuda) */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-window {
+  background: var(--ui-panel-bg);
+  border: 3px solid var(--wood-border);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  width: 90%;
+  max-width: 580px;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--ui-border);
+  padding-bottom: 12px;
+}
+
+.modal-header h2 {
+  font-size: 1.3rem;
+  color: var(--gold-glow);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.4rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: #ff6666;
+}
+
+/* Inventario Grid */
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.inv-slot {
+  aspect-ratio: 1;
+  background: var(--slot-bg);
+  border: 2px solid var(--slot-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  box-shadow: var(--shadow-inset);
+  transition: all 0.15s ease;
+}
+
+.inv-slot:hover {
+  border-color: var(--gold-accent);
+  background: hsla(var(--hue-wood), 45%, 25%, 0.8);
+}
+
+.inv-slot-icon {
+  font-size: 1.8rem;
+}
+
+.inv-slot-qty {
+  position: absolute;
+  bottom: 3px;
+  right: 5px;
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.8rem;
+  color: var(--gold-glow);
+  font-weight: 700;
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* Tienda Rural */
+.shop-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shop-item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: hsla(var(--hue-wood), 50%, 15%, 0.7);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+}
+
+.shop-item-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shop-item-icon {
+  font-size: 2rem;
+}
+
+.shop-item-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.shop-item-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.shop-item-buy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shop-price {
+  font-weight: 700;
+  color: var(--gold-accent);
+  font-size: 0.95rem;
+}
+
+.btn-buy {
+  background: hsl(var(--hue-farm), 55%, 35%);
+  color: #fff;
+  border: 1px solid hsl(var(--hue-farm), 70%, 50%);
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-buy:hover {
+  background: hsl(var(--hue-farm), 65%, 45%);
+}
+
+.btn-buy:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Minijuego de Pesca */
+.fishing-minigame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 10px;
+}
+
+.fishing-bar-container {
+  width: 60px;
+  height: 280px;
+  background: #0d1e2d;
+  border: 3px solid var(--water-blue);
+  border-radius: 30px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.8);
+}
+
+.fishing-target-zone {
+  position: absolute;
+  width: 100%;
+  height: 70px;
+  background: hsla(var(--hue-farm), 60%, 45%, 0.45);
+  border-top: 2px solid hsl(var(--hue-farm), 70%, 60%);
+  border-bottom: 2px solid hsl(var(--hue-farm), 70%, 60%);
+  bottom: 20px;
+  transition: bottom 0.05s linear;
+}
+
+.fishing-bobber {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.8rem;
+  bottom: 50px;
+  transition: bottom 0.1s ease-out;
+}
+
+.fishing-tension-container {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fishing-tension-bar {
+  width: 100%;
+  height: 16px;
+  background: #111;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #444;
+}
+
+.fishing-tension-fill {
+  height: 100%;
+  width: 30%;
+  background: linear-gradient(90deg, #ff4444, #ffbb33, #00ee66);
+  transition: width 0.1s linear;
+}
+
+.fishing-instruction {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Modal de Fin del Día / Envío de productos */
+.shipping-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shipping-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: hsla(var(--hue-wood), 40%, 16%, 0.8);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+}
+
+.shipping-total {
+  border-top: 2px solid var(--gold-accent);
+  padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold-glow);
+}
+
+/* Controles de Ayuda y Teclado */
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.control-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.kbd-key {
+  background: #252525;
+  border: 1px solid #444;
+  border-bottom: 3px solid #151515;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--gold-glow);
+}
+
+/* Controles en Pantalla para Móviles */
+.mobile-controls {
+  display: none;
+  width: 100%;
+  max-width: 960px;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 0 16px;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-rows: repeat(3, 44px);
+  gap: 4px;
+}
+
+.dpad-btn {
+  background: var(--ui-panel-bg);
+  border: 2px solid var(--ui-border);
+  color: var(--text-main);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.action-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: hsl(var(--hue-wood), 45%, 35%);
+  border: 2px solid var(--gold-accent);
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .mobile-controls {
+    display: flex;
+  }
+  .game-title-group h1 {
+    font-size: 1.2rem;
+  }
+  .top-hud {
+    font-size: 0.8rem;
+    gap: 8px;
+    padding: 4px 8px;
+  }
+  .hotbar-slot {
+    width: 38px;
+    height: 38px;
+  }
+  .slot-icon {
+    font-size: 1.2rem;
+  }
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Harvest Valley — Cozy Farming Sim & RPG</title>
+  <meta name="description" content="Pixel Harvest Valley es un relajante videojuego de simulación de granja y vida rural en 2D pixel-art. Planta cultivos, riega la tierra, pesca en el río y expande tu hogar.">
+  
+  <!-- Google Fonts: Outfit y Silkscreen -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Estilos del juego -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Encabezado y HUD superior -->
+  <header class="game-header">
+    <div class="game-title-group">
+      <h1>🌱 Pixel Harvest Valley</h1>
+      <span class="game-subtitle">Simulador de Granja & Vida Rural</span>
+    </div>
+
+    <div class="top-hud">
+      <div class="hud-pill" title="Estación y Día">
+        <span id="hudSeason">🌸 Primavera Día 1</span>
+      </div>
+      <div class="hud-pill time-pill" title="Hora del Valle">
+        ⏰ <span id="hudTime">06:00</span>
+      </div>
+      <div class="hud-pill" title="Clima de hoy">
+        <span id="hudWeather">☀️ Soleado</span>
+      </div>
+      <div class="hud-pill gold-pill" title="Monedas de Oro">
+        🪙 <span id="hudGold">500g</span>
+      </div>
+      <button id="shopBtn" class="shop-btn" title="Tienda de Semillas">🏪 Tienda</button>
+      <button id="sleepBtn" class="sleep-btn" title="Ir a dormir / Guardar">🛏️ Dormir</button>
+      <button id="helpBtn" class="help-btn" title="Guía y Controles">❓ Ayuda</button>
+      <button id="muteBtn" class="audio-btn" title="Activar/Desactivar Sonido">🔊 Sonido</button>
+    </div>
+  </header>
+
+  <!-- Ventana de juego principal -->
+  <main class="game-viewport">
+    <!-- Lienzo Canvas 2D de alta definición pixel-art -->
+    <canvas id="gameCanvas" width="960" height="608"></canvas>
+
+    <!-- Overlay de iluminación ambiental (Día, Tarde, Noche, Lluvia) -->
+    <div id="ambientOverlay" class="ambient-overlay"></div>
+
+    <!-- Indicadores en pantalla (HUD de Energía y Salud) -->
+    <div class="canvas-hud-left">
+      <div class="bar-container" title="Energía para trabajar">
+        <span class="bar-icon">⚡</span>
+        <div class="bar-track">
+          <div id="staminaFill" class="bar-fill stamina-fill" style="width: 100%;"></div>
+        </div>
+        <span id="staminaVal" class="bar-value">100 / 100</span>
+      </div>
+    </div>
+
+    <!-- Toast de notificaciones de cosecha y eventos -->
+    <div id="gameToast" class="game-toast">¡Bienvenido a Pixel Harvest Valley!</div>
+  </main>
+
+  <!-- Hotbar Inferior (9 ranuras de acceso rápido) -->
+  <section class="hotbar-container" aria-label="Barra de herramientas rápida">
+    <div class="hotbar" id="hotbarSlots">
+      <!-- Ranuras generadas dinámicamente -->
+    </div>
+    <div class="hotbar-tooltip" id="hotbarTooltip">Azada</div>
+  </section>
+
+  <!-- Controles táctiles virtuales para móviles -->
+  <div class="mobile-controls">
+    <div class="dpad">
+      <div></div>
+      <button class="dpad-btn" id="touchUp">⬆️</button>
+      <div></div>
+      <button class="dpad-btn" id="touchLeft">⬅️</button>
+      <div></div>
+      <button class="dpad-btn" id="touchRight">➡️</button>
+      <div></div>
+      <button class="dpad-btn" id="touchDown">⬇️</button>
+      <div></div>
+    </div>
+    <div class="action-buttons">
+      <button class="action-btn" id="touchInv">🎒</button>
+      <button class="action-btn" id="touchAction">⚡ Usar</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Mochila de Inventario Completa -->
+  <div id="inventoryModal" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2>🎒 Mochila del Granjero</h2>
+        <button class="modal-close" aria-label="Cerrar modal">&times;</button>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-muted)">
+        Las primeras 9 casillas corresponden a tu barra de herramientas rápida (Hotbar).
+      </p>
+      <div class="inventory-grid" id="inventoryGrid">
+        <!-- 24 casillas de inventario -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Tienda de Semillas del Pueblo -->
+  <div id="shopModal" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2>🏪 Tienda Rural de Semillas</h2>
+        <button class="modal-close" aria-label="Cerrar modal">&times;</button>
+      </div>
+      <div class="shop-items-list" id="shopList">
+        <!-- Ítems de la tienda -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Cofre de Envíos (Shipping Bin) -->
+  <div id="shippingModal" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2>📦 Buzón de Envíos de la Granja</h2>
+        <button class="modal-close" aria-label="Cerrar modal">&times;</button>
+      </div>
+      <div id="shippingContent" class="shipping-summary">
+        <!-- Contenido interactivo del buzón de envíos -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Minijuego de Pesca -->
+  <div id="fishingModal" class="modal-backdrop">
+    <div class="modal-window" style="max-width: 380px; text-align: center;">
+      <div class="modal-header">
+        <h2>🎣 ¡Pique en el Río!</h2>
+        <button class="modal-close" aria-label="Cerrar modal">&times;</button>
+      </div>
+      <div class="fishing-minigame">
+        <p class="fishing-instruction">Mantén presionado el botón para subir la barra verde y mantén al pez adentro.</p>
+        <div class="fishing-bar-container">
+          <div id="fishingTargetZone" class="fishing-target-zone"></div>
+          <div id="fishingBobber" class="fishing-bobber">🐟</div>
+        </div>
+        <div class="fishing-tension-container">
+          <span style="font-size:0.8rem; font-weight:bold;">Captura del pez:</span>
+          <div class="fishing-tension-bar">
+            <div id="fishingTensionFill" class="fishing-tension-fill"></div>
+          </div>
+        </div>
+        <button id="fishingReelBtn" class="audio-btn" style="padding:10px 24px; font-size:1rem; width:100%; justify-content:center;">
+          🎣 Recoger Carrete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Guía y Controles -->
+  <div id="helpModal" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2>📖 Guía de Granja & Controles</h2>
+        <button class="modal-close" aria-label="Cerrar modal">&times;</button>
+      </div>
+      <div class="controls-grid">
+        <div class="control-item">
+          <span class="kbd-key">W A S D</span>
+          <span>Mover al granjero</span>
+        </div>
+        <div class="control-item">
+          <span class="kbd-key">Espacio / E</span>
+          <span>Usar herramienta / Sembrar</span>
+        </div>
+        <div class="control-item">
+          <span class="kbd-key">1 - 9</span>
+          <span>Seleccionar ranura Hotbar</span>
+        </div>
+        <div class="control-item">
+          <span class="kbd-key">I / Tab</span>
+          <span>Abrir mochila de inventario</span>
+        </div>
+        <div class="control-item">
+          <span class="kbd-key">M</span>
+          <span>Silenciar / Activar sonido</span>
+        </div>
+        <div class="control-item">
+          <span class="kbd-key">Clic</span>
+          <span>Accionar sobre loseta específica</span>
+        </div>
+      </div>
+      <div style="font-size:0.85rem; color:var(--text-muted); line-height:1.5; border-top:1px solid var(--ui-border); padding-top:10px;">
+        <p><strong>🌱 Ciclo agrícola:</strong> Usa la <strong>Azada</strong> en pasto o tierra para arar. Selecciona una semilla y siémbrala con Espacio o Clic. Riégala cada día con la <strong>Regadera</strong> para que crezca y madure. Cuando esté madura, recógela con la mano.</p>
+        <p style="margin-top:6px;"><strong>📦 Economía:</strong> Vende tus cosechas y peces en el <strong>Cofre de envíos</strong> frente a tu casa. Al dormir en tu cama, cobrarás las ganancias de la noche y recuperarás toda tu energía.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts modulares del juego -->
+  <script src="js/audio.js"></script>
+  <script src="js/tilemap.js"></script>
+  <script src="js/farm.js"></script>
+  <script src="js/inventory.js"></script>
+  <script src="js/fishing.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
